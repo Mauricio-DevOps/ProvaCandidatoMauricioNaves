@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+*.swp
+.vscode/
+.idea/
+*.suo
+*.userprefs
+*.tmp
+*.log
+*.lnk
+*.cache
+*.db
+appsettings.Development.json

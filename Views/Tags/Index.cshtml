@@ -1,0 +1,63 @@
+@model IEnumerable<PortalNoticias.Models.Tag>
+
+@{
+    ViewData["Title"] = "Tags";
+}
+
+<h1 class="mb-3">Tags</h1>
+
+<div class="row mb-3 g-2 align-items-center">
+    <div class="col-auto">
+        <a asp-action="Create" class="btn btn-primary">Nova Tag</a>
+    </div>
+    <div class="col">
+        <input id="filterTags" type="text" class="form-control" placeholder="Filtrar tags..." autocomplete="off" />
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Descrição</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.Descricao</td>
+            <td class="text-end">
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary me-2">Editar</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+    (function () {
+        const input = document.getElementById('filterTags');
+        if (!input) return;
+
+        const rows = document.querySelectorAll('table tbody tr');
+
+        const normalize = (text) => text
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+        input.addEventListener('input', function () {
+            const term = normalize(this.value);
+            rows.forEach(row => {
+                const cell = row.querySelector('td');
+                if (!cell) return;
+                const matches = normalize(cell.textContent).includes(term);
+                row.style.display = matches ? '' : 'none';
+            });
+        });
+    })();
+</script>
+}

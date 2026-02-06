@@ -1,0 +1,41 @@
+@model PortalNoticias.ViewModels.NoticiaFormVm
+
+<div>
+  <div class="mb-3">
+    <label asp-for="Titulo" class="form-label"></label>
+    <input asp-for="Titulo" class="form-control" />
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+  </div>
+
+  <div class="mb-3">
+    <label asp-for="Texto" class="form-label"></label>
+    <textarea asp-for="Texto" class="form-control"></textarea>
+    <span asp-validation-for="Texto" class="text-danger"></span>
+  </div>
+
+  <input type="hidden" asp-for="UsuarioId" />
+  @if (Model.Id is not null)
+  {
+    <input type="hidden" asp-for="Id" />
+  }
+
+  <div class="mb-3">
+    <div><strong>Tags</strong></div>
+    @foreach (var t in Model.TagsDisponiveis)
+    {
+      var isChecked = t.Marcada ? "checked" : "";
+      <div>
+        <label>
+          <input type="checkbox" class="tag-check" value="@t.Id" @isChecked />
+          @t.Descricao
+        </label>
+      </div>
+    }
+  </div>
+
+  <button type="button" id="btnSalvar" class="btn btn-primary">Salvar</button>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+}

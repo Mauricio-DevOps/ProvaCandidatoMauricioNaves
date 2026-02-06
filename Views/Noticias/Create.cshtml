@@ -1,0 +1,38 @@
+@{
+  ViewData["Title"] = "Nova Notícia";
+}
+
+<h2>Nova Notícia</h2>
+
+<div id="formHost">Carregando...</div>
+
+@section Scripts {
+<script>
+  $(async function () {
+    const html = await $.get('@Url.Action("CreateForm", "Noticias")');
+    $('#formHost').html(html);
+
+    $('#formHost').on('click', '#btnSalvar', async function () {
+      const payload = {
+        titulo: $('#formHost [name="Titulo"]').val(),
+        texto:  $('#formHost [name="Texto"]').val(),
+        usuarioId: parseInt($('#formHost [name="UsuarioId"]').val(), 10),
+        tagIds: $('.tag-check:checked').map(function(){ return parseInt(this.value,10); }).get()
+      };
+
+      try {
+        const resp = await $.ajax({
+          url: '@Url.Action("CreateAjax", "Noticias")',
+          method: 'POST',
+          contentType: 'application/json',
+          data: JSON.stringify(payload)
+        });
+
+        window.location = '@Url.Action("Index","Noticias")';
+      } catch (e) {
+        alert('Erro ao salvar. Verifique os campos.');
+      }
+    });
+  });
+</script>
+}

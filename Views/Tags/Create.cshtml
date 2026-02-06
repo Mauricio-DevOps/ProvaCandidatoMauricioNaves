@@ -1,0 +1,19 @@
+@model PortalNoticias.Models.Tag
+
+@{
+    ViewData["Title"] = "Nova Tag";
+}
+
+<h1 class="mb-3">Nova Tag</h1>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    @await Html.PartialAsync("_Form", Model ?? new PortalNoticias.Models.Tag())
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
