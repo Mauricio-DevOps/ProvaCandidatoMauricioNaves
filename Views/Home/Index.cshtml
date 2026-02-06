@@ -2,7 +2,36 @@
     ViewData["Title"] = "Home";
 }
 
-<section class="py-5 text-center">
-    <h1 class="display-5 mb-3">Bem vindo ao projeto do Mauricio para a Proja da vaga .net</h1>
-    <p class="lead text-muted">Este portal concentra o CRUD de notícias e tags desenvolvido para o desafio técnico.</p>
+<section class="hero mb-5">
+    <p class="text-uppercase text-primary fw-semibold mb-1">PortalNoticias</p>
+    <h1 class="display-5 fw-bold">Bem-vindo ao projeto de homologação do Mauricio</h1>
+    <p class="lead text-white-50 mt-3">
+        Gerencie notícias e tags com um painel moderno, responsivo e pronto para avaliação.
+        Toda a experiência foi construída para mostrar habilidades em ASP.NET Core.
+    </p>
+    <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+        <a asp-controller="Noticias" asp-action="Index" class="btn btn-gradient btn-lg px-4">Ver notícias</a>
+        <a asp-controller="Tags" asp-action="Index" class="btn btn-outline-light btn-lg px-4">Gerenciar tags</a>
+    </div>
+</section>
+
+<section class="row g-4">
+    <div class="col-lg-4">
+        <div class="card-glass h-100 p-4">
+            <h3 class="h5">Fluxos inteligentes</h3>
+            <p class="text-white-50">Listagens com filtros instantâneos e ações rápidas para manter o operador produtivo.</p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-glass h-100 p-4">
+            <h3 class="h5">Autenticação pronta</h3>
+            <p class="text-white-50">Login e cadastro com cookies seguros e autorização nas rotas críticas.</p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-glass h-100 p-4">
+            <h3 class="h5">Experiência responsiva</h3>
+            <p class="text-white-50">Tema escuro elegante, componentes Bootstrap e microinterações suaves.</p>
+        </div>
+    </div>
 </section>

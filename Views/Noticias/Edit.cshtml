@@ -3,12 +3,16 @@
   ViewData["Title"] = "Editar Notícia";
 }
 
-<h2>Editar Notícia</h2>
-<div id="formHost">Carregando...</div>
+<div class="mb-4 text-center">
+  <p class="text-uppercase text-primary fw-semibold mb-1">Atualizar notícia</p>
+  <h2 class="fw-bold">Faça ajustes e mantenha todos informados</h2>
+  <p class="text-white-50">Campos e tags podem ser alterados sem perder o histórico.</p>
+</div>
+<div id="formHost" class="text-white-50">Carregando formulário...</div>
 
 @section Scripts {
 <script>
-  $(async function () {
+  (async function () {
     const html = await $.get('@Url.Action("EditForm", "Noticias")', { id: @Model });
     $('#formHost').html(html);
 
@@ -34,6 +38,6 @@
         alert('Erro ao salvar. Verifique os campos.');
       }
     });
-  });
+  })();
 </script>
 }

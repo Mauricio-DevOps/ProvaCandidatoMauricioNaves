@@ -1,16 +1,16 @@
 @model PortalNoticias.ViewModels.NoticiaFormVm
 
-<div>
+<div class="card-glass p-4">
   <div class="mb-3">
-    <label asp-for="Titulo" class="form-label"></label>
-    <input asp-for="Titulo" class="form-control" />
-    <span asp-validation-for="Titulo" class="text-danger"></span>
+    <label asp-for="Titulo" class="form-label text-uppercase small text-white-50"></label>
+    <input asp-for="Titulo" class="form-control" placeholder="Título da notícia" />
+    <span asp-validation-for="Titulo" class="text-warning small"></span>
   </div>
 
   <div class="mb-3">
-    <label asp-for="Texto" class="form-label"></label>
-    <textarea asp-for="Texto" class="form-control"></textarea>
-    <span asp-validation-for="Texto" class="text-danger"></span>
+    <label asp-for="Texto" class="form-label text-uppercase small text-white-50"></label>
+    <textarea asp-for="Texto" class="form-control" rows="6" placeholder="Conte o que está acontecendo..."></textarea>
+    <span asp-validation-for="Texto" class="text-warning small"></span>
   </div>
 
   <input type="hidden" asp-for="UsuarioId" />
@@ -19,21 +19,21 @@
     <input type="hidden" asp-for="Id" />
   }
 
-  <div class="mb-3">
-    <div><strong>Tags</strong></div>
-    @foreach (var t in Model.TagsDisponiveis)
-    {
-      var isChecked = t.Marcada ? "checked" : "";
-      <div>
-        <label>
-          <input type="checkbox" class="tag-check" value="@t.Id" @isChecked />
-          @t.Descricao
+  <div class="mb-4">
+    <div class="text-uppercase small text-white-50 mb-2">Tags</div>
+    <div class="d-flex flex-wrap gap-2">
+      @foreach (var t in Model.TagsDisponiveis)
+      {
+        var isChecked = t.Marcada ? "checked" : "";
+        <label class="badge bg-dark rounded-pill px-3 py-2 d-flex align-items-center gap-2">
+          <input type="checkbox" class="form-check-input tag-check" value="@t.Id" @isChecked />
+          <span>@t.Descricao</span>
         </label>
-      </div>
-    }
+      }
+    </div>
   </div>
 
-  <button type="button" id="btnSalvar" class="btn btn-primary">Salvar</button>
+  <button type="button" id="btnSalvar" class="btn btn-gradient w-100">Salvar</button>
 </div>
 
 @section Scripts {

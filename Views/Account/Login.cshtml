@@ -5,24 +5,28 @@
 
 <div class="row justify-content-center">
     <div class="col-md-6 col-lg-4">
-        <h2 class="mb-4 text-center">Login</h2>
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-            <input type="hidden" asp-for="ReturnUrl" />
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" autocomplete="email" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+        <div class="card-glass p-4">
+            <h2 class="mb-1 text-center">Bem-vindo de volta</h2>
+            <p class="text-white-50 text-center mb-4">Entre para publicar e gerenciar conteúdos.</p>
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-warning mb-3"></div>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label text-uppercase small text-white-50"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-warning small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Senha" class="form-label text-uppercase small text-white-50"></label>
+                    <input asp-for="Senha" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Senha" class="text-warning small"></span>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100">Entrar</button>
+            </form>
+            <div class="text-center mt-4">
+                <span class="text-white-50">Ainda não tem conta?</span>
+                <a asp-action="Register" class="ms-1">Criar conta</a>
             </div>
-            <div class="mb-3">
-                <label asp-for="Senha" class="form-label"></label>
-                <input asp-for="Senha" class="form-control" autocomplete="current-password" />
-                <span asp-validation-for="Senha" class="text-danger"></span>
-            </div>
-            <button type="submit" class="btn btn-primary w-100">Entrar</button>
-        </form>
-        <div class="text-center mt-3">
-            <a asp-action="Register">Criar conta</a>
         </div>
     </div>
 </div>

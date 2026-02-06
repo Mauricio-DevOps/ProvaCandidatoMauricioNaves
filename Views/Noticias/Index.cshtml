@@ -6,79 +6,91 @@
   var temNoticias = noticias.Any();
 }
 
-<div class="row g-2 align-items-center mb-3">
-  <div class="col-lg-3 col-sm-4">
-    <h2 class="mb-0">Notícias</h2>
-  </div>
-  <div class="col-lg-3 col-sm-4">
-    <input id="filterNoticias" type="text" class="form-control" placeholder="Filtrar..." autocomplete="off" />
-  </div>
-  <div class="col-lg-2 col-sm-4">
-    <select id="filterField" class="form-select">
-      <option value="titulo" selected>Título</option>
-      <option value="trecho">Trecho</option>
-      <option value="autor">Autor</option>
-      <option value="tags">Tags</option>
-    </select>
-  </div>
-  <div class="col-lg-4 text-lg-end">
-    <a asp-action="Create" class="btn btn-primary">Nova Notícia</a>
+<div class="card-glass p-4 mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-lg-4">
+      <h2 class="mb-1">Central de Notícias</h2>
+      <p class="text-white-50 mb-0">Busque por título, trecho, autor ou tags.</p>
+    </div>
+    <div class="col-lg-3 col-md-6 filter-panel">
+      <label for="filterNoticias" class="form-label text-uppercase small text-white-50 mb-1">Termo</label>
+      <input id="filterNoticias" type="text" class="form-control" placeholder="Digite para filtrar" autocomplete="off" />
+    </div>
+    <div class="col-lg-2 col-md-6 filter-panel">
+      <label for="filterField" class="form-label text-uppercase small text-white-50 mb-1">Campo</label>
+      <select id="filterField" class="form-select">
+        <option value="titulo" selected>Título</option>
+        <option value="trecho">Trecho</option>
+        <option value="autor">Autor</option>
+        <option value="tags">Tags</option>
+      </select>
+    </div>
+    <div class="col-lg-3 text-lg-end">
+      <a asp-action="Create" class="btn btn-gradient w-100 w-lg-auto">Nova Notícia</a>
+    </div>
   </div>
 </div>
 
 @if (!temNoticias)
 {
-  <div class="alert alert-info">
-    Nenhuma notícia cadastrada até o momento.
+  <div class="empty-state card-glass">
+    <h4 class="text-white">Sem notícias cadastradas</h4>
+    <p class="text-white-50 mb-3">Clique em "Nova Notícia" para publicar o primeiro conteúdo.</p>
+    <a asp-action="Create" class="btn btn-gradient">Cadastrar notícia</a>
   </div>
 }
 else
 {
-  <table class="table table-striped align-middle" id="noticiasTable">
-    <thead>
-      <tr>
-        <th style="width: 30%;">Título</th>
-        <th style="width: 35%;">Trecho</th>
-        <th style="width: 15%;">Autor</th>
-        <th style="width: 10%;">Tags</th>
-        <th class="text-end" style="width: 10%;"></th>
-      </tr>
-    </thead>
-    <tbody>
-    @foreach (var noticia in noticias)
-    {
-      var tags = noticia.NoticiasTags?
-        .Select(nt => nt.Tag?.Descricao)
-        .Where(desc => !string.IsNullOrWhiteSpace(desc))
-        .ToArray() ?? Array.Empty<string>();
-      var texto = noticia.Texto ?? string.Empty;
-      var trecho = texto.Length > 120
-        ? texto.Substring(0, 120) + "..."
-        : texto;
-      var autor = noticia.Usuario?.Nome ?? "-";
-      var tagsText = tags.Length == 0 ? string.Empty : string.Join(", ", tags);
-      <tr data-titulo="@noticia.Titulo" data-trecho="@trecho" data-autor="@autor" data-tags="@tagsText">
-        <td class="fw-semibold">@noticia.Titulo</td>
-        <td>@trecho</td>
-        <td>@autor</td>
-        <td>
-          @if (tags.Length == 0)
-          {
-            <span class="text-muted">Sem tags</span>
-          }
-          else
-          {
-            <span>@tagsText</span>
-          }
-        </td>
-        <td class="text-end">
-          <a asp-action="Edit" asp-route-id="@noticia.Id" class="btn btn-sm btn-outline-secondary me-2">Editar</a>
-          <a asp-action="Delete" asp-route-id="@noticia.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
-        </td>
-      </tr>
-    }
-    </tbody>
-  </table>
+  <div class="table-responsive">
+    <table class="table table-darkglass align-middle" id="noticiasTable">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Título</th>
+          <th style="width: 32%;">Trecho</th>
+          <th style="width: 18%;">Autor</th>
+          <th style="width: 12%;">Tags</th>
+          <th class="text-end" style="width: 10%;"></th>
+        </tr>
+      </thead>
+      <tbody>
+      @foreach (var noticia in noticias)
+      {
+        var tags = noticia.NoticiasTags?
+          .Select(nt => nt.Tag?.Descricao)
+          .Where(desc => !string.IsNullOrWhiteSpace(desc))
+          .ToArray() ?? Array.Empty<string>();
+        var texto = noticia.Texto ?? string.Empty;
+        var trecho = texto.Length > 120
+          ? texto.Substring(0, 120) + "..."
+          : texto;
+        var autor = noticia.Usuario?.Nome ?? "-";
+        var tagsText = tags.Length == 0 ? string.Empty : string.Join(", ", tags);
+        <tr data-titulo="@noticia.Titulo" data-trecho="@trecho" data-autor="@autor" data-tags="@tagsText">
+          <td class="fw-semibold">@noticia.Titulo</td>
+          <td class="text-white-50">@trecho</td>
+          <td>@autor</td>
+          <td>
+            @if (tags.Length == 0)
+            {
+              <span class="text-white-50">Sem tags</span>
+            }
+            else
+            {
+              foreach (var tag in tags)
+              {
+                <span class="tag-chip">@tag</span>
+              }
+            }
+          </td>
+          <td class="text-end">
+            <a asp-action="Edit" asp-route-id="@noticia.Id" class="btn btn-sm btn-outline-light me-2">Editar</a>
+            <a asp-action="Delete" asp-route-id="@noticia.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+          </td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
 }
 
 @section Scripts {

@@ -4,16 +4,19 @@
     ViewData["Title"] = "Editar Tag";
 }
 
-<h1 class="mb-3">Editar Tag</h1>
+<div class="card-glass p-4">
+    <h2 class="mb-3">Editar tag</h2>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        @await Html.PartialAsync("_Form", Model ?? new PortalNoticias.Models.Tag())
 
-<form asp-action="Edit" method="post">
-    @Html.AntiForgeryToken()
-    <input type="hidden" asp-for="Id" />
-    @await Html.PartialAsync("_Form", Model ?? new PortalNoticias.Models.Tag())
-
-    <button type="submit" class="btn btn-primary">Salvar</button>
-    <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
-</form>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-gradient">Salvar</button>
+            <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+        </div>
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

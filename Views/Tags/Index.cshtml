@@ -2,39 +2,58 @@
 
 @{
     ViewData["Title"] = "Tags";
+    var tags = Model?.OrderBy(t => t.Descricao).ToList() ?? new List<PortalNoticias.Models.Tag>();
 }
 
-<h1 class="mb-3">Tags</h1>
-
-<div class="row mb-3 g-2 align-items-center">
-    <div class="col-auto">
-        <a asp-action="Create" class="btn btn-primary">Nova Tag</a>
-    </div>
-    <div class="col">
-        <input id="filterTags" type="text" class="form-control" placeholder="Filtrar tags..." autocomplete="off" />
+<div class="card-glass p-4 mb-4">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-3">
+        <div class="me-lg-auto">
+            <h2 class="mb-1">Catálogo de Tags</h2>
+            <p class="text-white-50 mb-0">Organize suas notícias com categorias rápidas.</p>
+        </div>
+        <div class="flex-grow-1 filter-panel">
+            <label for="filterTags" class="form-label text-uppercase small text-white-50 mb-1">Filtrar</label>
+            <input id="filterTags" type="text" class="form-control" placeholder="Digite para encontrar..." autocomplete="off" />
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-gradient">Nova Tag</a>
+        </div>
     </div>
 </div>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Descrição</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model)
+@if (!tags.Any())
 {
-        <tr>
-            <td>@item.Descricao</td>
-            <td class="text-end">
-                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary me-2">Editar</a>
-                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
-            </td>
-        </tr>
+    <div class="empty-state card-glass">
+        <h4 class="text-white">Nenhuma tag criada</h4>
+        <p class="text-white-50 mb-3">Crie tags para ajudar na classificação das notícias.</p>
+        <a asp-action="Create" class="btn btn-gradient">Adicionar tag</a>
+    </div>
 }
-    </tbody>
-</table>
+else
+{
+    <div class="card-glass p-0">
+        <table class="table table-darkglass mb-0">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in tags)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Descricao</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light me-2">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
 
 @section Scripts {
 <script>
@@ -44,7 +63,7 @@
 
         const rows = document.querySelectorAll('table tbody tr');
 
-        const normalize = (text) => text
+        const normalize = (text) => (text || '')
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '');
